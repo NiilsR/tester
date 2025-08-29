@@ -1,0 +1,32 @@
+sudo dpkg --add-architecture i386
+sudo mkdir -pm755 /etc/apt/keyrings
+sudo wget -O /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key
+sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/debian/dists/trixie/winehq-trixie.sources
+
+sudo apt update
+# try stable first; fall back to devel or staging if stable isn't published yet
+sudo apt install --install-recommends -y winehq-stable || \
+sudo apt install --install-recommends -y winehq-devel || \
+sudo apt install --install-recommends -y winehq-staging
+
+sudo apt install -y winetricks
+
+
+
+# Vulkan userspace (64 + 32-bit) + tools
+sudo apt install -y libvulkan1 libvulkan1:i386 mesa-vulkan-drivers mesa-vulkan-drivers:i386 vulkan-tools
+
+# GStreamer codecs Wine can hook into (helps video playback paths)
+sudo apt install -y gstreamer1.0-libav gstreamer1.0-plugins-good \
+  gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly
+
+
+
+
+export WINEPREFIX=$HOME/.wine-ivms4200
+export WINEARCH=win64
+winecfg   # set Windows version = Windows 10, then close
+
+
+
+
